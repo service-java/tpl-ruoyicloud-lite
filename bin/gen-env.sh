@@ -25,7 +25,7 @@ BOOM_NACOS_PASSWORD=admin123456
 BOOM_SEATA_USERNAME=seata
 BOOM_SEATA_PASSWORD=admin123456
 BOOM_OSS_AK=boomdev
-BOOM_OSS_SK=Boom@Dev2026
+BOOM_OSS_SK=admin123456
 BOOM_MAIL_USERNAME=boom@dev.local
 BOOM_MAIL_PASSWORD=admin123456
 BOOM_DOC_USERNAME=boom
@@ -74,6 +74,6 @@ chmod 600 "$out"
 
 echo "已生成 $out（权限 600）"
 case "$mode" in
-  dev|test) echo "研发统一口令：用户名 boom / 口令 Boom@Dev2026（管理后台 admin / 同口令）" ;;
+  dev|test) echo "研发统一口令：用户名 boom / 口令 admin123456（管理后台 admin / 同口令）" ;;
   prod) echo "生产口令已随机生成，仅存在本机 $out，请自行备份到密钥管理工具" ;;
 esac

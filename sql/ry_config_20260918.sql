@@ -242,7 +242,7 @@ CREATE TABLE `permissions` (
   UNIQUE INDEX `uk_role_permission` (`role`,`resource`,`action`) USING BTREE
 );
 
-INSERT INTO users (username, password, enabled) VALUES ('nacos', '$2a$10$VDhJiU4R/kr5LdBrT1jAA.vDraKaoPu.xL36uVliA3Ai6x9Rkm1Am', TRUE);
+INSERT INTO users (username, password, enabled) VALUES ('nacos', '$2a$10$G6Pd2GwX6QxUWx/CdFfU4ObqCH92NlLL7YtPAnBGLGLyulTF.X.pe', TRUE);
 
 INSERT INTO roles (username, role) VALUES ('nacos', 'ROLE_ADMIN');
 
