@@ -1,0 +1,87 @@
+# 独立仓：只保留本仓前端；catalog / overrides 与主仓保持同一版本矩阵。
+packages:
+  - 'tpl-vue3-admin-ruoyicloud'
+
+# 各工程原先分散在子 pnpm-workspace.yaml 里的构建脚本许可，合并到这里。
+# 注意：pnpm 只读 workspace 根的 allowBuilds，子目录里写了也不生效。
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  core-js-pure: false
+  es5-ext: false
+  # core-js 的 postinstall 只打赞助文案，跳过
+  core-js: false
+  # vue-demi 靠 postinstall 切换 Vue2/Vue3 分发，必须执行
+  vue-demi: true
+  # @vue-office 的 postinstall 会把 v3 产物链成 index.js/index.css，跳过会导致预览组件 404
+  '@vue-office/docx': true
+  '@vue-office/excel': true
+  # jeecg 并入后新出现的（原在它自己的子 workspace 里）
+  '@logicflow/core': true
+  # scarf 是统计包，postinstall 只回报安装量
+  '@scarf/scarf': false
+
+# tpl-vue3-admin-yudao 的 package.json 用 catalog: 引用这几个包。
+# catalog 是 workspace 级设置，只能在根定义。
+catalog:
+  element-plus: '2.14.9'
+  rimraf: '^6.1.3'
+  typescript: '6.0.3'
+  vue: '3.5.47'
+  vue-router: '5.6.1'
+  pinia: '4.1.0'
+  '@vueuse/core': '15.1.0'
+  vue-i18n: '11.4.25'
+  axios: '1.22.0'
+  echarts: '6.1.0'
+  vite: '8.4.1'
+  '@vitejs/plugin-vue': '6.1.1'
+  '@vitejs/plugin-vue-jsx': '5.1.7'
+  vue-tsc: '3.4.0'
+  sass-embedded: '1.108.2'
+
+# 统一版本的实际执行点：三套前端一律按这里解析，包括直接依赖。
+# 版本基线：2026-12-06 的最新稳定版 + `pnpm audit --prod` 全绿要求。
+# 变更版本只改这一处，改完必须跑三套构建与 pnpm audit。
+overrides:
+  # --- Vue 全家桶 ---
+  vue: '3.5.47'
+  vue-router: '5.6.1'
+  pinia: '4.1.0'
+  '@vueuse/core': '15.1.0'
+  element-plus: '2.14.9'
+  vue-i18n: '11.4.25'
+  # vue-i18n 内部三件套必须同版，否则 MISSING_EXPORT
+  '@intlify/core-base': '11.4.25'
+  '@intlify/shared': '11.4.25'
+  # --- 请求 ---
+  axios: '1.22.0'
+  # --- 构建链 ---
+  vite: '8.4.1'
+  '@vitejs/plugin-vue': '6.1.1'
+  '@vitejs/plugin-vue-jsx': '5.1.7'
+  typescript: '6.0.3'
+  vue-tsc: '3.4.0'
+  # 三套前端统一用 sass-embedded，不再混用 sass；版本压在 1.108.2
+  sass-embedded: '1.108.2'
+  # vite 把 sass 声明成可选 peer，pnpm 会自动补装；钉成同版，避免各 importer 各解析一份
+  sass: '1.108.2'
+  # --- js-beautify 的 glob 链（生产依赖，GHSA 要求 glob >=14.0.6）---
+  'js-beautify>glob': '14.0.6'
+  # editorconfig 是 js-beautify 的依赖，它自带的 minimatch 9 命中了 GHSA
+  'editorconfig>minimatch': '11.0.10'
+  # yudao 直接依赖，4.x 命中 GHSA；5.x 的 XMLParser API 兼容
+  'fast-xml-parser': '5.12.1'
+  # snowy 管理端经 @antv/g-canvas 拉 @antv/g-math，0.1.6 的 esm/index.js 是空文件（只有 sourceMappingURL），
+  # 构建直接 15 个 MISSING_EXPORT（Line / Cubic / Arc…）。0.1.9 的 esm 产物正常。
+  '@antv/g-math': '0.1.9'
+
+# jeecg 的 `@jeecg/aiflow@3.9.6-beta` 是预发布版，pnpm 的 minimumReleaseAge 会拦；
+# 原设置写在它自己的子 workspace 里，并入后必须搬到这里才生效。
+minimumReleaseAgeExclude:
+  - '@jeecg/aiflow@3.9.6-beta'
+
+# Vue2 / Vue3 各自解析所需版本，和 coolma 保持一致的隔离链接策略。
+nodeLinker: isolated
+
+
