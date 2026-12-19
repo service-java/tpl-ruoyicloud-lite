@@ -6,8 +6,8 @@ RuoYi-Cloud 3.6.9 微服务模板，由 `ruoyi-boom` 拆出的独立仓。目录
 
 - 聚合：`pom.xml`（JDK 17）
 - 后端模块 17 个，见各目录
-- 前端：`tpl-vue3-admin-ruoyicloud`（保留原目录名与 `@boom/tpl-vue3-admin-ruoyicloud` 包名）
-- 建库脚本：`sql/`；启动脚本：`bin/`
+- 前端：`tpl-vue3-admin-ruoyicloud`（保留原目录名与 `@boom/<目录名>` 包名）
+- 建库脚本：`sql/`；辅助脚本：`bin/`
 
 ## 依赖
 
@@ -18,8 +18,7 @@ RuoYi-Cloud 3.6.9 微服务模板，由 `ruoyi-boom` 拆出的独立仓。目录
 ## 构建
 
 ```bash
-export JAVA_HOME=<JDK 17 路径>
-mvn -f pom.xml clean package -DskipTests -B
+JAVA_HOME=<JDK 17 路径> mvn -f pom.xml clean package -DskipTests -B
 ```
 
 ## 起服务
@@ -35,11 +34,11 @@ pnpm install
 pnpm -C tpl-vue3-admin-ruoyicloud dev
 ```
 
-代理目标见 `tpl-vue3-admin-ruoyicloud/vite.config.*`。
+代理目标见各前端 `vite.config.*`。
 
 ## 安全约定
 
-仓库里只有占位值：口令统一 `admin123456`，地址统一 `127.0.0.1` / `localhost`。真实口令放本机 `env/*.env`（已 gitignore）。提交前跑：
+仓库里只有占位值。口令统一 `admin123456`，地址统一 `127.0.0.1` / `localhost`。真实口令放本机 `env/*.env`（已 gitignore）。提交前跑：
 
 ```bash
 node scripts/audit.mjs .
